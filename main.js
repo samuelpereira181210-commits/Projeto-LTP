@@ -31,12 +31,13 @@ while(opcao != 0){
     break
 
         case 2:
-            if(livros.length == 0){
+            if(livros == 0){
                 console.log("\nErro. Sem cadastro")
             }
             else{
-                livros.forEach((livro) => {
-                    console.log(livro.getInfo())
+                livros.forEach((Element, index ) => {
+                    console.log(livros[index].getInfo())
+
                 })
             }
         break
