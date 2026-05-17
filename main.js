@@ -3,6 +3,7 @@ const Livro = require('./Livro')
 
 const livros = [];
 let opcao = null
+let indi = null
 
 while(opcao != 0){
     console.log("\n--- BIBLIOTECA --- \n 1 - Cadastrar livro \n 2 - Listar livros \n 3 - Alterar livro \n 4 - Estatisticas \n 0 - sair \n")
@@ -36,15 +37,43 @@ while(opcao != 0){
             }
             else{
                 livros.forEach((Element, index ) => {
+                    console.log(`livros ${index}`)
                     console.log(livros[index].getInfo())
 
                 })
             }
         break
-            
-
 
         case 3:
+            livros.forEach((Element, index ) => {
+                    console.log(`livros ${index}`)
+                    console.log(livros[index].getInfo())
+
+            })
+        
+            indi = parseInt(prompt("Qual o número do Livro que deseja alterar?"))
+
+            if(isNaN(indi) || livros.length < indi){
+                console.log("Erro. Tente Novamente")
+            }
+            else{
+
+            let titulo = prompt("Digite o Novo Titulo do livro: ")
+            let autor = prompt("Digite o Novo autor do livro: ")
+            let genero = prompt("Digite qual o genero do livro: ")
+            let anoPub = parseInt(prompt("Digite qual o Ano de publicacao: "))
+            let numPaginas = parseInt(prompt("Digite o numero de páginas: "))
+
+            if(titulo.trim() == "" || autor.trim() == "" || genero.trim() == "" || isNaN(anoPub) || isNaN(numPaginas)){
+                console.log("Erro. Espaço Vazio detectado. Tente Novamente")    
+            }
+            else{
+                let novolivro = new Livro(titulo, autor, genero, anoPub, numPaginas)
+                livros.splice(indi, 1, novolivro)
+                console.log("Mudaças Feitas")
+            }
+
+            }
 
         case 4:
         
