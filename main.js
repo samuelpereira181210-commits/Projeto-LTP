@@ -32,12 +32,12 @@ while(opcao != 0){
     break
 
         case 2:
-            if(livros == 0){
+            if(livros.length == 0){
                 console.log("\nErro. Sem cadastro")
             }
             else{
                 livros.forEach((Element, index ) => {
-                    console.log(`livros ${index}`)
+                    console.log(`livro: ${index}`)
                     console.log(livros[index].getInfo())
 
                 })
@@ -51,7 +51,7 @@ while(opcao != 0){
 
             })
         
-            indi = parseInt(prompt("Qual o número do Livro que deseja alterar?"))
+            indi = parseInt(prompt("Digite o número do Livro que deseja alterar: "))
 
             if(isNaN(indi) || livros.length < indi){
                 console.log("Erro. Tente Novamente")
@@ -60,9 +60,9 @@ while(opcao != 0){
 
             let titulo = prompt("Digite o Novo Titulo do livro: ")
             let autor = prompt("Digite o Novo autor do livro: ")
-            let genero = prompt("Digite qual o genero do livro: ")
-            let anoPub = parseInt(prompt("Digite qual o Ano de publicacao: "))
-            let numPaginas = parseInt(prompt("Digite o numero de páginas: "))
+            let genero = prompt("Digite o novo genero do livro: ")
+            let anoPub = parseInt(prompt("Digite o novo Ano de publicacao: "))
+            let numPaginas = parseInt(prompt("Digite o novo numero de páginas: "))
 
             if(titulo.trim() == "" || autor.trim() == "" || genero.trim() == "" || isNaN(anoPub) || isNaN(numPaginas)){
                 console.log("Erro. Espaço Vazio detectado. Tente Novamente")    
@@ -74,9 +74,28 @@ while(opcao != 0){
             }
 
             }
+            break
 
         case 4:
-        
-        case 0:
+         if(livros.length == 0){
+                console.log("Erro.")
+                console.log("Não tem livros registrados para listar as estatísticas.")
+                console.log("Tente novamente quando tiver com mais livros registrados.")
+            }
+            else{
+                let auxiliar = new Livro()
+
+                console.log("Estatisticas:")
+
+                let contar = auxiliar.contarPorGenero(livros)
+                
+                console.log(auxiliar.mediaNumPaginas(livros))
+           
+                for(let chave in contar){
+                    console.log(`${chave}: ${contar[chave]}`)
+                     
+                }
+            }
+            break
     }
 }
